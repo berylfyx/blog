@@ -1,5 +1,4 @@
-/* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('./fonts.css');
 
 :root {
     /* Premium Monochrome Palette */
@@ -12,13 +11,6 @@
     --color-border: #d2d2d7;
     --color-accent: #0071e3;
     /* Classic Apple Blue */
-
-    /* Typography */
-    /* EN: Inter/SF, CN: PingFang SC/Microsoft YaHei */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
-
-    /* EN: Newsreader, CN: Songti SC for elegant reading */
-    --font-serif: 'Newsreader', 'Songti SC', 'SimSun', 'Georgia', serif;
 
     /* Spacing & Layout */
     --max-width: 680px;
@@ -453,4 +445,23 @@ h3 {
         margin: 24px 0;
         font-size: 1.05rem;
     }
+}
+.post-card.fiction {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 4vw, 28px);
+}
+.fiction picture { flex: none; }
+.fiction img {
+    display: block;
+    width: clamp(75px, 23vw, 112px);
+    height: auto;
+    box-shadow: 0 5px 14px #00000020;
+}
+.fiction .meta { color: var(--color-accent); }
+@media (max-width: 480px) {
+    .main-nav .nav-link { margin-right: 12px; }
+    .main-nav .lang-toggle { padding: 4px 0; }
+    .main-nav .lang-text { display: none; }
+    .site-header .logo { font-size: 1rem; }
 }

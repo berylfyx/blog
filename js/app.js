@@ -1,7 +1,7 @@
 
 // State
 const state = {
-    lang: 'en',
+    lang: new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en',
     dictionaries: {},
     dictionary: {},
     posts: [],
@@ -109,6 +109,10 @@ function updateStaticText() {
     document.title = t('site_title');
     elements.logo.textContent = t('site_title');
     elements.footer.innerHTML = `&copy; <span id="year">${new Date().getFullYear()}</span> ${t('footer_name')}. ${t('footer_text')}`;
+    document.documentElement.lang = state.lang;
+    const fiction = document.getElementById('fiction-nav');
+    fiction.textContent = t('fiction_nav');
+    fiction.href = `the-human-observer/${state.lang}/`;
     elements.aboutNav.textContent = t('about_nav');
 }
 
@@ -119,6 +123,17 @@ function renderHome() {
             <p>${t('latest_posts')}</p>
         </section>
         <div class="post-list">
+            <a class="post-card fiction" href="the-human-observer/${state.lang}/">
+                <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="the-human-observer/night.webp">
+                    <img src="the-human-observer/home.webp" alt="" width="112" height="140">
+                </picture>
+                <div>
+                    <h2>${t('fiction_title')}</h2>
+                    <p>${t('fiction_excerpt')}</p>
+                    <span class="meta">${t('fiction_link')} →</span>
+                </div>
+            </a>
             ${state.posts.map(post => `
                 <a href="#/post/${post.id}" class="post-card">
                     <h2>${post.title[state.lang]}</h2>
